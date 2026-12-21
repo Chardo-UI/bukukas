@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BukuKas Suara — Catat Penjualan Warung Cukup Pakai Suara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #1D4ED8;
+      --blue-dark: #1E3A8A;
+      --blue-soft: #EFF6FF;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --orange: #EA580C;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--blue-dark);
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), #2563EB);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.1rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+    }
+    .btn-primary:hover { background: var(--blue-dark); }
+    .btn-whatsapp {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.25);
+    }
+    .btn-whatsapp:hover { background: #047857; }
+    .btn-outline {
+      background: var(--white);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, var(--blue-soft) 0%, #FFFFFF 100%);
+      padding: 64px 0 72px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.18;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--blue); }
+    .hero p.lead {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .trust-row span::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 800;
+      margin-right: 6px;
+    }
+
+    .mockup-card {
+      background: #0F172A;
+      padding: 12px;
+      border-radius: 24px;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.22);
+      max-width: 340px;
+      margin: 0 auto;
+    }
+    .mockup-card img {
+      border-radius: 16px;
+      width: 100%;
+    }
+
+    /* Sections */
+    section { padding: 72px 0; }
+    .section-alt { background: var(--bg); }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.015em;
+    }
+    .section-head p { color: var(--muted); font-size: 1.02rem; }
+
+    /* Problem -> Solution */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .card-problem { border-top: 4px solid var(--orange); }
+    .card-solution { border-top: 4px solid var(--green); }
+    .card h3 { font-size: 1.2rem; margin-bottom: 14px; }
+    .clean-list { list-style: none; display: grid; gap: 10px; color: var(--muted); }
+    .clean-list li { display: flex; gap: 10px; align-items: flex-start; }
+
+    /* Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .feature-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .feature-box:hover {
+      border-color: var(--blue);
+      transform: translateY(-3px);
+    }
+    .icon-pill {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      display: grid;
+      place-items: center;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+    }
+    .feature-box h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .feature-box p { font-size: 0.94rem; color: var(--muted); }
+
+    /* Demo Steps + Visuals */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .steps { display: grid; gap: 18px; }
+    .step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .step h4 { font-size: 1rem; margin-bottom: 4px; }
+    .step p { font-size: 0.92rem; color: var(--muted); }
+
+    .voice-quote {
+      margin-top: 18px;
+      padding: 16px 20px;
+      border-left: 4px solid var(--blue);
+      background: var(--blue-soft);
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      color: var(--blue-dark);
+      font-weight: 600;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .price-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .price-card.featured {
+      border-color: var(--blue);
+      box-shadow: 0 16px 40px rgba(29, 78, 216, 0.12);
+    }
+    .price-tag {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin: 6px 0 4px;
+    }
+    .price-tag small { font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+
+    /* CTA Banner */
+    .cta-box {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue));
+      color: #fff;
+      border-radius: 24px;
+      padding: 48px 36px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(29, 78, 216, 0.22);
+    }
+    .cta-box h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 12px; }
+    .cta-box p { color: #DBEAFE; max-width: 580px; margin: 0 auto 26px; }
+    .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    /* Footer */
+    footer {
+      background: #0F172A;
+      color: #CBD5E1;
+      padding: 40px 0;
+      font-size: 0.92rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    footer h4 { color: #fff; margin-bottom: 10px; font-size: 1rem; }
+    .footer-bottom {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid #1E293B;
+      font-size: 0.85rem;
+      color: #94A3B8;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .compare-grid, .demo-grid, .pricing-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .hero { padding: 44px 0 56px; }
+    }
+    @media (max-width: 560px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .cta-box { padding: 36px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-icon">🎙️</span>
+        <span>BukuKas Suara</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#masalah">Manfaat</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#paket">Paket</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <a href="#kontak" class="btn btn-primary">Coba Gratis</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">● Khusus Warung & UMKM Indonesia</span>
+          <h1>Catat Penjualan Warung <span>Cukup Pakai Suara</span>, Tanpa Ribet Mengetik</h1>
+          <p class="lead">
+            <strong>BukuKas Suara</strong> adalah aplikasi pembukuan keuangan berbasis suara yang otomatis mengubah ucapan Anda menjadi catatan kas, stok barang, kasbon, dan laporan laba-rugi harian.
+          </p>
+          <div class="hero-actions">
+            <a href="#kontak" class="btn btn-whatsapp">📲 Minta Demo via WhatsApp</a>
+            <a href="#cara-kerja" class="btn btn-outline">Lihat Cara Kerja</a>
+          </div>
+          <div class="trust-row">
+            <span>5x lebih cepat dari tulis manual</span>
+            <span>Bisa mode offline</span>
+            <span>Ramah pengguna awam</span>
+          </div>
+        </div>
+        <div>
+          <div class="mockup-card">
+            <img src="assets/mockup-suara.jpg" alt="Mockup aplikasi BukuKas Suara - Input transaksi lewat suara" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem vs Solution -->
+    <section id="masalah" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Dari Buku Tulis yang Rawan Hilang ke Pembukuan Otomatis</h2>
+          <p>Sekitar 77–80% pelaku UMKM di Indonesia masih mencatat manual. Kami membantu membuatnya jauh lebih cepat tanpa harus belajar aplikasi kasir yang rumit.</p>
+        </div>
+        <div class="compare-grid">
+          <div class="card card-problem">
+            <h3>😓 Kendala Pencatatan Manual</h3>
+            <ul class="clean-list">
+              <li><span>•</span><span>Sibuk melayani pembeli sehingga transaksi sering lupa dicatat.</span></li>
+              <li><span>•</span><span>Buku kas dan nota kasbon rawan hilang, basah, atau salah hitung.</span></li>
+              <li><span>•</span><span>Capek merekap uang masuk, stok barang, dan keuntungan tiap malam.</span></li>
+              <li><span>•</span><span>Aplikasi kasir lain terasa terlalu banyak menu dan mahal.</span></li>
+            </ul>
+          </div>
+          <div class="card card-solution">
+            <h3>✅ Solusi BukuKas Suara</h3>
+            <ul class="clean-list">
+              <li><span>•</span><span>Tinggal ucapkan transaksi seperti berbicara biasa—langsung tercatat otomatis.</span></li>
+              <li><span>•</span><span>Paham istilah dagang lokal Indonesia (kilo, bungkus, sachet, kasbon).</span></li>
+              <li><span>•</span><span>Stok barang terpotong otomatis dan laporan laba-rugi langsung jadi setiap sore.</span></li>
+              <li><span>•</span><span>Data aman tersimpan meski sinyal internet di warung sedang mati.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="fitur">
+      <div class="container">
+        <div class="section-head">
+          <h2>Fitur Utama yang Dibutuhkan Pemilik Warung</h2>
+          <p>Dirancang sederhana agar mudah dipakai siapa saja, bahkan bagi yang baru pertama kali mencoba aplikasi pembukuan digital.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-box">
+            <div class="icon-pill">🎙️</div>
+            <h3>Input Suara Hands-Free</h3>
+            <p>Catat penjualan 5x lebih cepat tanpa menyentuh keyboard saat tangan sibuk melayani pelanggan.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon-pill">📶</div>
+            <h3>Tetap Jalan Offline</h3>
+            <p>Pencatatan tetap tersimpan aman walau tanpa internet, lalu otomatis tersinkron saat terhubung.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon-pill">📊</div>
+            <h3>Laporan Laba-Rugi Otomatis</h3>
+            <p>Pantau omzet, estimasi laba bersih, dan tren penjualan 7 hari terakhir dalam satu layar ringkas.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon-pill">💬</div>
+            <h3>Pengingat Kasbon WhatsApp</h3>
+            <p>Kelola daftar piutang pelanggan dan kirim pengingat tagihan secara sopan hanya dengan satu ketukan.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon-pill">📦</div>
+            <h3>Pelacakan Stok Real-Time</h3>
+            <p>Setiap transaksi penjualan otomatis memotong stok barang sehingga Anda tahu kapan harus kulakan.</p>
+          </div>
+          <div class="feature-box">
+            <div class="icon-pill">📄</div>
+            <h3>Ekspor Laporan (PDF/Excel)</h3>
+            <p>Siapkan rekap keuangan rapi dalam hitungan detik untuk kebutuhan pembukuan atau pengajuan KUR.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works + Second mockup -->
+    <section id="cara-kerja" class="section-alt">
+      <div class="container demo-grid">
+        <div>
+          <h2 style="font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 800; margin-bottom: 12px;">Semudah Berbicara Sehari-hari</h2>
+          <p style="color: var(--muted); margin-bottom: 24px;">Cukup 3 langkah singkat untuk menjaga keuangan warung tetap rapi setiap hari.</p>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div>
+                <h4>Tekan Tombol Mikrofon &amp; Ucapkan</h4>
+                <p>Sebutkan barang, jumlah, harga, dan status pembayaran (tunai atau kasbon).</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div>
+                <h4>Cek Konfirmasi Otomatis</h4>
+                <p>Sistem NLP memilah item, nominal, nama pengutang, dan potongan stok secara instan.</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div>
+                <h4>Simpan &amp; Pantau Laba Harian</h4>
+                <p>Saldo kas, stok barang, dan buku kasbon langsung terbarukan otomatis.</p>
+              </div>
+            </div>
+          </div>
+          <div class="voice-quote">
+            “Beras Rojolele 5 kilo tujuh puluh lima ribu tunai, sama rokok Surya satu bungkus kasbon Mas Dimas.”
+          </div>
+        </div>
+        <div>
+          <div class="mockup-card">
+            <img src="assets/mockup-laporan.jpg" alt="Mockup dasbor laba-rugi dan pengingat kasbon WhatsApp BukuKas Suara" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing (Freemium + SaaS) -->
+    <section id="paket">
+      <div class="container">
+        <div class="section-head">
+          <h2>Mulai Gratis, Upgrade Saat Usaha Berkembang</h2>
+          <p>Model berlangganan ringan (Freemium &amp; SaaS) yang ramah di kantong UMKM mikro dan kecil.</p>
+        </div>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div>
+              <h3>Paket Gratis (Freemium)</h3>
+              <div class="price-tag">Rp 0 <small>/ bulan</small></div>
+              <p style="color: var(--muted); font-size: 0.94rem; margin-bottom: 18px;">Cocok untuk mulai beralih dari buku tulis kertas.</p>
+              <ul class="clean-list">
+                <li><span>✓</span><span>Pencatatan suara harian (kuota dasar)</span></li>
+                <li><span>✓</span><span>Ringkasan kas masuk &amp; keluar</span></li>
+                <li><span>✓</span><span>Buku kasbon pelanggan dasar</span></li>
+                <li><span>✓</span><span>Mode offline di HP Android</span></li>
+              </ul>
+            </div>
+            <a href="#kontak" class="btn btn-outline">Daftar Gratis Sekarang</a>
+          </div>
+          <div class="price-card featured">
+            <div>
+              <span class="badge" style="margin-bottom: 10px;">Paling Direkomendasikan</span>
+              <h3>Paket Warung Pro (SaaS)</h3>
+              <div class="price-tag">Rp 25.000 <small>/ bulan*</small></div>
+              <p style="color: var(--muted); font-size: 0.94rem; margin-bottom: 18px;">Untuk pencatatan lengkap tanpa batas dan laporan siap cetak.</p>
+              <ul class="clean-list">
+                <li><span>✓</span><span>Transaksi suara tanpa batas</span></li>
+                <li><span>✓</span><span>Pengingat kasbon otomatis via WhatsApp</span></li>
+                <li><span>✓</span><span>Stok barang &amp; laporan laba-rugi real-time</span></li>
+                <li><span>✓</span><span>Ekspor laporan PDF/Excel untuk KUR</span></li>
+              </ul>
+            </div>
+            <a href="#kontak" class="btn btn-primary">Coba Demo Paket Pro</a>
+          </div>
+        </div>
+        <p style="text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 16px;">*Estimasi harga langganan uji coba untuk segmen UMKM mikro &amp; kecil.</p>
+      </div>
+    </section>
+
+    <!-- Final CTA & Contact -->
+    <section id="kontak" style="padding-top: 16px;">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Siap Merapikan Pembukuan Warung Tanpa Ribet?</h2>
+          <p>Hubungi tim kami untuk uji coba gratis atau jadwalkan demo singkat langsung di warung Anda (area Semarang &amp; sekitarnya).</p>
+          <div class="cta-actions">
+            <a href="https://wa.me/6285225401218?text=Halo%20BukuKas%20Suara%2C%20saya%20mau%20coba%20demo%20aplikasinya." target="_blank" rel="noopener" class="btn btn-whatsapp">💬 Chat WhatsApp Tim Kami</a>
+            <a href="mailto:halo@bukukassuara.id" class="btn btn-outline" style="color: var(--blue-dark);">✉️ Kirim Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>PT Otomasi UMKM Nasional — BukuKas Suara</h4>
+          <p style="max-width: 440px;">Mengembangkan aplikasi pembukuan berbasis suara untuk membantu pemilik warung dan UMKM Indonesia mengelola kas, stok, serta piutang dengan lebih cepat dan akurat.</p>
+        </div>
+        <div>
+          <h4>Informasi Kontak</h4>
+          <p>📍 Semarang, Jawa Tengah, Indonesia</p>
+          <p>📱 WhatsApp: +62 852-2540-1218 <em>(ganti nomor tim)</em></p>
+          <p>✉️ Email: bukukassuara@gmail.com <em>(ganti email tim)</em></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 PT Otomasi UMKM Nasional. Hak cipta dilindungi.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
